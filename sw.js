@@ -1,6 +1,6 @@
 // Com internet: sempre a versão mais nova. Sem internet (ou lenta demais): a última guardada.
 // O endereço github.io é dividido com os outros apps: só mexe nos próprios arquivos (wsd-).
-const C = 'wsd-aa3bce42c5', A = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const C = 'wsd-0c37cd8722', A = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(A.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('wsd-') && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
